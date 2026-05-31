@@ -3,9 +3,9 @@ ktor:
     port: 8080
   application:
     modules:
-      - de.altan.HttpKt.configureHttp
-      - de.altan.SerializationKt.configureSerialization
-      - de.altan.SecurityKt.configureSecurity
-      - de.altan.StatusPagesKt.configureStatusPages
-      - de.altan.ExposedKt.configureExposed
-      - de.altan.RoutingKt.configureRouting
+      - de.altan.backend.HttpKt.configureHttp
+      - de.altan.backend.SerializationKt.configureSerialization
+      - de.altan.backend.SecurityKt.configureSecurity
+      - de.altan.backend.StatusPagesKt.configureStatusPages
+      - de.altan.backend.ExposedKt.configureExposed
+      - de.altan.backend.routes.RoutesKt.routing

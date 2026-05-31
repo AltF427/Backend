@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
-    alias(ktorLibs.plugins.ktor)
+    application
     alias(libs.plugins.kotlin.serialization)
 }
 

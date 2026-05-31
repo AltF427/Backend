@@ -1,4 +1,4 @@
-package de.altan
+package de.altan.backend
 
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.*
@@ -31,7 +31,8 @@ suspend fun Application.configureExposed() {
 
         // Read user
         get("/users/{id}") {
-            val id = call.parameters["id"]?.toUInt() ?: throw IllegalArgumentException("Invalid ID")
+            val id = call.parameters["id"]?.toUIntOrNull()
+                ?: return@get call.respond(HttpStatusCode.BadRequest, "Invalid ID")
             val user = userService.read(id)
             if (user != null) {
                 call.respond(HttpStatusCode.OK, user)
@@ -42,7 +43,8 @@ suspend fun Application.configureExposed() {
 
         // Update user
         put("/users/{id}") {
-            val id = call.parameters["id"]?.toUInt() ?: throw IllegalArgumentException("Invalid ID")
+            val id = call.parameters["id"]?.toUIntOrNull()
+                ?: return@put call.respond(HttpStatusCode.BadRequest, "Invalid ID")
             val user = call.receive<ExposedUser>()
             userService.update(id, user)
             call.respond(HttpStatusCode.NoContent)
@@ -50,7 +52,8 @@ suspend fun Application.configureExposed() {
 
         // Delete user
         delete("/users/{id}") {
-            val id = call.parameters["id"]?.toUInt() ?: throw IllegalArgumentException("Invalid ID")
+            val id = call.parameters["id"]?.toUIntOrNull()
+                ?: return@delete call.respond(HttpStatusCode.BadRequest, "Invalid ID")
             userService.delete(id)
             call.respond(HttpStatusCode.NoContent)
         }

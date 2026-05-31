@@ -1,4 +1,4 @@
-package de.altan
+package de.altan.backend
 
 import io.ktor.server.application.*
 import io.ktor.http.*

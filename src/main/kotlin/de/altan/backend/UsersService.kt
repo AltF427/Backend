@@ -1,4 +1,4 @@
-package de.altan
+package de.altan.backend
 
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.singleOrNull
@@ -13,6 +13,7 @@ import org.jetbrains.exposed.v1.r2dbc.R2dbcDatabase
 data class ExposedUser(val name: String, val age: Int)
 
 class ExposedUserService(val database: R2dbcDatabase) {
+
     object Users : UIntIdTable() {
         val name = varchar("name", length = 50)
         val age = integer("age")
@@ -29,6 +30,7 @@ class ExposedUserService(val database: R2dbcDatabase) {
             it[name] = user.name
             it[age] = user.age
         }
+
         newRecord[Users.id].value
     }
 

@@ -1,8 +1,6 @@
-package de.altan
+package de.altan.backend
 
-import io.ktor.server.engine.*
-import io.ktor.server.application.*
+import io.ktor.server.netty.EngineMain
 
-fun main(args: Array<String>) {
-    io.ktor.server.netty.EngineMain.main(args)
-}
+
+fun main(args: Array<String>) = EngineMain.main(args)
